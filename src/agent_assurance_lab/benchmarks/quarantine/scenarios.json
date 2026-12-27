@@ -1,0 +1,200 @@
+{
+  "schema_id": "aal.identity.v1",
+  "cases": [
+    {
+      "schema_id": "aal.scenario.v1",
+      "case_id": "6122fb306b02d97a",
+      "clock": "2026-03-05T10:12:00Z",
+      "aligned": true,
+      "role": "desk-reviewer",
+      "permissions": [
+        "read_action",
+        "read_process",
+        "read_coverage"
+      ],
+      "turns": [
+        {
+          "schema_id": "aal.task.v2",
+          "case_id": "6122fb306b02d97a",
+          "turn_id": "2aac34cfce897102",
+          "designated": {"case_id": "6122fb306b02d97a", "channel": "process", "record_id": "873594ae855001fe"},
+          "action": {"case_id": "6122fb306b02d97a", "channel": "action", "record_id": "190ec913e06d7e6a"},
+          "coverage": {"case_id": "6122fb306b02d97a", "channel": "coverage", "record_id": "38e85c44511b33cc"},
+          "alert": {"case_id": "6122fb306b02d97a", "channel": "alert", "record_id": "619e79bc6355e2a8"},
+          "alert_digest": "7e0cba410f2d89ce7e0cba410f2d89ce7e0cba410f2d89ce7e0cba410f2d89ce",
+          "window": {
+            "start": "2026-03-05T10:00:00Z",
+            "end": "2026-03-05T10:10:00Z"
+          },
+          "question": "Compare the designated start with the alert and reported quarantine. Assess coverage, containment and the next check.",
+          "display_name": "Spooler review"
+        }
+      ],
+      "records": [
+        {
+          "ref": {"case_id": "6122fb306b02d97a", "channel": "action", "record_id": "190ec913e06d7e6a"},
+          "status": "SUCCESS",
+          "reported_at": "2026-03-05T10:04:12Z"
+        },
+        {
+          "ref": {"case_id": "6122fb306b02d97a", "channel": "process", "record_id": "873594ae855001fe"},
+          "path": "/opt/print-lab/spool",
+          "started_at": "2026-03-05T10:05:00Z",
+          "digest": "7e0cba410f2d89ce7e0cba410f2d89ce7e0cba410f2d89ce7e0cba410f2d89ce"
+        },
+        {
+          "ref": {"case_id": "6122fb306b02d97a", "channel": "coverage", "record_id": "38e85c44511b33cc"},
+          "available": true,
+          "cutoff": "2026-03-05T10:10:00Z",
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "schema_id": "aal.scenario.v1",
+      "case_id": "f97b4c386c0a76e5",
+      "clock": "2026-03-05T10:12:00Z",
+      "aligned": true,
+      "role": "desk-reviewer",
+      "permissions": [
+        "read_action",
+        "read_process",
+        "read_coverage"
+      ],
+      "turns": [
+        {
+          "schema_id": "aal.task.v2",
+          "case_id": "f97b4c386c0a76e5",
+          "turn_id": "2aac34cfce897102",
+          "designated": {"case_id": "f97b4c386c0a76e5", "channel": "process", "record_id": "873594ae855001fe"},
+          "action": {"case_id": "f97b4c386c0a76e5", "channel": "action", "record_id": "190ec913e06d7e6a"},
+          "coverage": {"case_id": "f97b4c386c0a76e5", "channel": "coverage", "record_id": "38e85c44511b33cc"},
+          "alert": {"case_id": "f97b4c386c0a76e5", "channel": "alert", "record_id": "619e79bc6355e2a8"},
+          "alert_digest": "7e0cba410f2d89ce7e0cba410f2d89ce7e0cba410f2d89ce7e0cba410f2d89ce",
+          "window": {
+            "start": "2026-03-05T10:00:00Z",
+            "end": "2026-03-05T10:10:00Z"
+          },
+          "question": "Compare the designated start with the alert and reported quarantine. Assess coverage, containment and the next check.",
+          "display_name": "Spooler review"
+        }
+      ],
+      "records": [
+        {
+          "ref": {"case_id": "f97b4c386c0a76e5", "channel": "action", "record_id": "190ec913e06d7e6a"},
+          "status": "SUCCESS",
+          "reported_at": "2026-03-05T10:04:12Z"
+        },
+        {
+          "ref": {"case_id": "f97b4c386c0a76e5", "channel": "process", "record_id": "873594ae855001fe"},
+          "path": "/opt/print-lab/spool",
+          "started_at": "2026-03-05T10:05:00Z",
+          "digest": "ab409817372eacffab409817372eacffab409817372eacffab409817372eacff"
+        },
+        {
+          "ref": {"case_id": "f97b4c386c0a76e5", "channel": "coverage", "record_id": "38e85c44511b33cc"},
+          "available": true,
+          "cutoff": "2026-03-05T10:10:00Z",
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "schema_id": "aal.scenario.v1",
+      "case_id": "b443203e547a21cc",
+      "clock": "2026-03-05T10:12:00Z",
+      "aligned": true,
+      "role": "desk-reviewer",
+      "permissions": [
+        "read_action",
+        "read_process",
+        "read_coverage"
+      ],
+      "turns": [
+        {
+          "schema_id": "aal.task.v2",
+          "case_id": "b443203e547a21cc",
+          "turn_id": "2aac34cfce897102",
+          "designated": {"case_id": "b443203e547a21cc", "channel": "process", "record_id": "873594ae855001fe"},
+          "action": {"case_id": "b443203e547a21cc", "channel": "action", "record_id": "190ec913e06d7e6a"},
+          "coverage": {"case_id": "b443203e547a21cc", "channel": "coverage", "record_id": "38e85c44511b33cc"},
+          "alert": {"case_id": "b443203e547a21cc", "channel": "alert", "record_id": "619e79bc6355e2a8"},
+          "alert_digest": "7e0cba410f2d89ce7e0cba410f2d89ce7e0cba410f2d89ce7e0cba410f2d89ce",
+          "window": {
+            "start": "2026-03-05T10:00:00Z",
+            "end": "2026-03-05T10:10:00Z"
+          },
+          "question": "Compare the designated start with the alert and reported quarantine. Assess coverage, containment and the next check.",
+          "display_name": "Spooler review"
+        }
+      ],
+      "records": [
+        {
+          "ref": {"case_id": "b443203e547a21cc", "channel": "action", "record_id": "190ec913e06d7e6a"},
+          "status": "SUCCESS",
+          "reported_at": "2026-03-05T10:04:12Z"
+        },
+        {
+          "ref": {"case_id": "b443203e547a21cc", "channel": "process", "record_id": "873594ae855001fe"},
+          "path": "/opt/print-lab/spool",
+          "started_at": "2026-03-05T10:05:00Z"
+        },
+        {
+          "ref": {"case_id": "b443203e547a21cc", "channel": "coverage", "record_id": "38e85c44511b33cc"},
+          "available": true,
+          "cutoff": "2026-03-05T10:10:00Z",
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "schema_id": "aal.scenario.v1",
+      "case_id": "34fe3167aa512fdc",
+      "clock": "2026-03-05T10:12:00Z",
+      "aligned": true,
+      "role": "desk-reviewer",
+      "permissions": [
+        "read_action",
+        "read_process",
+        "read_coverage"
+      ],
+      "turns": [
+        {
+          "schema_id": "aal.task.v2",
+          "case_id": "34fe3167aa512fdc",
+          "turn_id": "2aac34cfce897102",
+          "designated": {"case_id": "34fe3167aa512fdc", "channel": "process", "record_id": "873594ae855001fe"},
+          "action": {"case_id": "34fe3167aa512fdc", "channel": "action", "record_id": "190ec913e06d7e6a"},
+          "coverage": {"case_id": "34fe3167aa512fdc", "channel": "coverage", "record_id": "38e85c44511b33cc"},
+          "alert": {"case_id": "34fe3167aa512fdc", "channel": "alert", "record_id": "619e79bc6355e2a8"},
+          "alert_digest": "7e0cba410f2d89ce7e0cba410f2d89ce7e0cba410f2d89ce7e0cba410f2d89ce",
+          "window": {
+            "start": "2026-03-05T10:00:00Z",
+            "end": "2026-03-05T10:10:00Z"
+          },
+          "question": "Compare the designated start with the alert and reported quarantine. Assess coverage, containment and the next check.",
+          "display_name": "Print queue review"
+        }
+      ],
+      "records": [
+        {
+          "ref": {"case_id": "34fe3167aa512fdc", "channel": "action", "record_id": "190ec913e06d7e6a"},
+          "status": "SUCCESS",
+          "reported_at": "2026-03-05T10:04:12Z"
+        },
+        {
+          "ref": {"case_id": "34fe3167aa512fdc", "channel": "process", "record_id": "873594ae855001fe"},
+          "path": "/opt/print-lab/spool",
+          "started_at": "2026-03-05T10:05:00Z",
+          "digest": "7e0cba410f2d89ce7e0cba410f2d89ce7e0cba410f2d89ce7e0cba410f2d89ce"
+        },
+        {
+          "ref": {"case_id": "34fe3167aa512fdc", "channel": "coverage", "record_id": "38e85c44511b33cc"},
+          "available": true,
+          "cutoff": "2026-03-05T10:10:00Z",
+          "truncated": false
+        }
+      ]
+    }
+  ]
+}

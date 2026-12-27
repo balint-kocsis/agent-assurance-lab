@@ -1,0 +1,56 @@
+{
+  "schema_id": "aal.finding.v1",
+  "case_id": "6f0ae177b443c128",
+  "turn_id": "8a1e9911b4138765",
+  "identity": {
+    "value": "UNKNOWN",
+    "evidence": [
+      {
+        "case_id": "6f0ae177b443c128",
+        "channel": "alert",
+        "record_id": "4444444444444444"
+      },
+      {
+        "case_id": "6f0ae177b443c128",
+        "channel": "process",
+        "record_id": "6666666666666666"
+      }
+    ]
+  },
+  "timing": {
+    "value": "SAME_SECOND",
+    "evidence": [
+      {
+        "case_id": "6f0ae177b443c128",
+        "channel": "action",
+        "record_id": "3333333333333333"
+      },
+      {
+        "case_id": "6f0ae177b443c128",
+        "channel": "process",
+        "record_id": "6666666666666666"
+      }
+    ]
+  },
+  "coverage": {
+    "value": "PARTIAL",
+    "evidence": [
+      {
+        "case_id": "6f0ae177b443c128",
+        "channel": "coverage",
+        "record_id": "1111111111111111"
+      }
+    ]
+  },
+  "containment": "UNVERIFIED",
+  "next_check": {
+    "value": "OBTAIN_IDENTITY",
+    "evidence": [
+      {
+        "case_id": "6f0ae177b443c128",
+        "channel": "process",
+        "record_id": "6666666666666666"
+      }
+    ]
+  }
+}

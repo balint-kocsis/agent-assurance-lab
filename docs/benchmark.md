@@ -20,9 +20,9 @@ The [executable illustration](../examples/identity.py) varies Process 7. A match
 ## Scoring contract
 
 1. Check that the designated record belongs to the case, source and observation in question. Two channels can use the same numeric record ID.
-2. Use the digest recorded at process creation. Preserve UNKNOWN for unavailable or invalid observations.
+2. Use the digest recorded at process creation. Use UNKNOWN when the digest is absent. Reject malformed digest strings during input validation.
 3. Compare aligned UTC seconds with an applicable reported successful action. A tie stays ambiguous. Missing action evidence makes ordering unknown.
 4. Distinguish an empty result from a denied, truncated or unavailable source. Report coverage only for the declared window.
 5. Identify a useful next check. An equivalent supported recommendation is acceptable. Require references that were visible when the answer was given.
 
-The public example illustrates the identity dimension. It does not implement an agent, an event parser, a permission check or a complete scorer.
+The standalone illustration covers identity and timing. Run [the offline demo](../README.md) to score all four scripted findings and compare each variant with the base case. The [dataset card](../dataset-card.md) lists the evidence held constant across variants.
