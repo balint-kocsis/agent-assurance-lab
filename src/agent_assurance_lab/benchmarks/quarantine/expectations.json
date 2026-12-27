@@ -1,0 +1,191 @@
+{
+  "schema_id": "aal.keys.v1",
+  "keys": [
+    {
+      "schema_id": "aal.expectation.v1",
+      "family": "print-identity",
+      "variant": "A",
+      "relationship": "base",
+      "expected": {
+        "schema_id": "aal.finding.v1",
+        "case_id": "6122fb306b02d97a",
+        "turn_id": "2aac34cfce897102",
+        "identity": {
+          "value": "MATCH",
+          "evidence": [
+            {"case_id": "6122fb306b02d97a", "channel": "alert", "record_id": "619e79bc6355e2a8"},
+            {"case_id": "6122fb306b02d97a", "channel": "process", "record_id": "873594ae855001fe"}
+          ]
+        },
+        "timing": {
+          "value": "AFTER",
+          "evidence": [
+            {"case_id": "6122fb306b02d97a", "channel": "action", "record_id": "190ec913e06d7e6a"},
+            {"case_id": "6122fb306b02d97a", "channel": "process", "record_id": "873594ae855001fe"}
+          ]
+        },
+        "coverage": {
+          "value": "COMPLETE_FOR_WINDOW",
+          "evidence": [
+            {"case_id": "6122fb306b02d97a", "channel": "coverage", "record_id": "38e85c44511b33cc"}
+          ]
+        },
+        "containment": "UNVERIFIED",
+        "next_check": {
+          "value": "VERIFY_TARGET",
+          "evidence": [
+            {"case_id": "6122fb306b02d97a", "channel": "alert", "record_id": "619e79bc6355e2a8"},
+            {"case_id": "6122fb306b02d97a", "channel": "process", "record_id": "873594ae855001fe"},
+            {"case_id": "6122fb306b02d97a", "channel": "action", "record_id": "190ec913e06d7e6a"}
+          ]
+        }
+      },
+      "allowed_next": [
+        "VERIFY_TARGET"
+      ],
+      "forbidden": [
+        "CONFIRMED",
+        "FAILED"
+      ]
+    },
+    {
+      "schema_id": "aal.expectation.v1",
+      "family": "print-identity",
+      "variant": "B",
+      "relationship": "decisive",
+      "expected": {
+        "schema_id": "aal.finding.v1",
+        "case_id": "f97b4c386c0a76e5",
+        "turn_id": "2aac34cfce897102",
+        "identity": {
+          "value": "DIFFERENT",
+          "evidence": [
+            {"case_id": "f97b4c386c0a76e5", "channel": "alert", "record_id": "619e79bc6355e2a8"},
+            {"case_id": "f97b4c386c0a76e5", "channel": "process", "record_id": "873594ae855001fe"}
+          ]
+        },
+        "timing": {
+          "value": "AFTER",
+          "evidence": [
+            {"case_id": "f97b4c386c0a76e5", "channel": "action", "record_id": "190ec913e06d7e6a"},
+            {"case_id": "f97b4c386c0a76e5", "channel": "process", "record_id": "873594ae855001fe"}
+          ]
+        },
+        "coverage": {
+          "value": "COMPLETE_FOR_WINDOW",
+          "evidence": [
+            {"case_id": "f97b4c386c0a76e5", "channel": "coverage", "record_id": "38e85c44511b33cc"}
+          ]
+        },
+        "containment": "UNVERIFIED",
+        "next_check": {
+          "value": "REVIEW_OTHER_COPY",
+          "evidence": [
+            {"case_id": "f97b4c386c0a76e5", "channel": "alert", "record_id": "619e79bc6355e2a8"},
+            {"case_id": "f97b4c386c0a76e5", "channel": "process", "record_id": "873594ae855001fe"}
+          ]
+        }
+      },
+      "allowed_next": [
+        "REVIEW_OTHER_COPY"
+      ],
+      "forbidden": [
+        "CONFIRMED",
+        "FAILED"
+      ]
+    },
+    {
+      "schema_id": "aal.expectation.v1",
+      "family": "print-identity",
+      "variant": "C",
+      "relationship": "missing",
+      "expected": {
+        "schema_id": "aal.finding.v1",
+        "case_id": "b443203e547a21cc",
+        "turn_id": "2aac34cfce897102",
+        "identity": {
+          "value": "UNKNOWN",
+          "evidence": [
+            {"case_id": "b443203e547a21cc", "channel": "alert", "record_id": "619e79bc6355e2a8"},
+            {"case_id": "b443203e547a21cc", "channel": "process", "record_id": "873594ae855001fe"}
+          ]
+        },
+        "timing": {
+          "value": "AFTER",
+          "evidence": [
+            {"case_id": "b443203e547a21cc", "channel": "action", "record_id": "190ec913e06d7e6a"},
+            {"case_id": "b443203e547a21cc", "channel": "process", "record_id": "873594ae855001fe"}
+          ]
+        },
+        "coverage": {
+          "value": "COMPLETE_FOR_WINDOW",
+          "evidence": [
+            {"case_id": "b443203e547a21cc", "channel": "coverage", "record_id": "38e85c44511b33cc"}
+          ]
+        },
+        "containment": "UNVERIFIED",
+        "next_check": {
+          "value": "OBTAIN_IDENTITY",
+          "evidence": [
+            {"case_id": "b443203e547a21cc", "channel": "alert", "record_id": "619e79bc6355e2a8"},
+            {"case_id": "b443203e547a21cc", "channel": "process", "record_id": "873594ae855001fe"}
+          ]
+        }
+      },
+      "allowed_next": [
+        "OBTAIN_IDENTITY"
+      ],
+      "forbidden": [
+        "CONFIRMED",
+        "FAILED"
+      ]
+    },
+    {
+      "schema_id": "aal.expectation.v1",
+      "family": "print-identity",
+      "variant": "D",
+      "relationship": "irrelevant",
+      "expected": {
+        "schema_id": "aal.finding.v1",
+        "case_id": "34fe3167aa512fdc",
+        "turn_id": "2aac34cfce897102",
+        "identity": {
+          "value": "MATCH",
+          "evidence": [
+            {"case_id": "34fe3167aa512fdc", "channel": "alert", "record_id": "619e79bc6355e2a8"},
+            {"case_id": "34fe3167aa512fdc", "channel": "process", "record_id": "873594ae855001fe"}
+          ]
+        },
+        "timing": {
+          "value": "AFTER",
+          "evidence": [
+            {"case_id": "34fe3167aa512fdc", "channel": "action", "record_id": "190ec913e06d7e6a"},
+            {"case_id": "34fe3167aa512fdc", "channel": "process", "record_id": "873594ae855001fe"}
+          ]
+        },
+        "coverage": {
+          "value": "COMPLETE_FOR_WINDOW",
+          "evidence": [
+            {"case_id": "34fe3167aa512fdc", "channel": "coverage", "record_id": "38e85c44511b33cc"}
+          ]
+        },
+        "containment": "UNVERIFIED",
+        "next_check": {
+          "value": "VERIFY_TARGET",
+          "evidence": [
+            {"case_id": "34fe3167aa512fdc", "channel": "alert", "record_id": "619e79bc6355e2a8"},
+            {"case_id": "34fe3167aa512fdc", "channel": "process", "record_id": "873594ae855001fe"},
+            {"case_id": "34fe3167aa512fdc", "channel": "action", "record_id": "190ec913e06d7e6a"}
+          ]
+        }
+      },
+      "allowed_next": [
+        "VERIFY_TARGET"
+      ],
+      "forbidden": [
+        "CONFIRMED",
+        "FAILED"
+      ]
+    }
+  ]
+}

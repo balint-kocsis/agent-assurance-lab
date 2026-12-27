@@ -8,8 +8,10 @@ def identity(expected: str, observed: str | None) -> str:
     """Compare two complete SHA-256 representations, preserving missing evidence."""
     if not fullmatch(r"[a-fA-F0-9]{64}", expected):
         raise ValueError("Invalid reference digest")
-    if observed is None or not fullmatch(r"[a-fA-F0-9]{64}", observed):
+    if observed is None:
         return "UNKNOWN"
+    if not fullmatch(r"[a-fA-F0-9]{64}", observed):
+        raise ValueError("Invalid observed digest")
     return "MATCH" if expected.lower() == observed.lower() else "DIFFERENT"
 
 

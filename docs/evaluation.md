@@ -4,6 +4,10 @@
 
 Compare two prompts on a fixed model, tool policy, task set, budget and output contract. Include a deterministic rules comparator using the same permitted evidence. Record the exact configuration difference. Use synthetic cases only.
 
+## Available evidence
+
+The [offline replay](../research-note.md) scores two scripted controls on one synthetic family. Both controls use the same evidence. The pilot below is a proposed study. No model comparison or human agreement result is available.
+
 ## Planned pilot
 
 Each family pairs a base case with a decisive change, missing evidence and a change that should leave the answer stable. Six development and six evaluation families give 48 cases. Keep related variants together. Three runs of 24 evaluation cases for each of two prompts give 144 scheduled trials. A trial can include multiple model calls.
