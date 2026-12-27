@@ -1,28 +1,38 @@
-# Architecture specification
+# How an evidence review works
 
-The evaluation unit is one bounded conversation. Every new conversation starts with fresh state. The diagram describes the path from an adapter through the broker to the evaluator. The offline demo starts with a scripted recording of the requests, delivered records and findings. It replays the evaluation without contacting a model.
+[Run the demo](guide.md) · [Scoring rules](benchmark.md) · [Container boundaries](harbor.md)
+
+The CLI takes a recorded conversation through the same deterministic scoring path each time. It does not rerun an agent. The distinction matters when a submitted finding cites a real record but makes a claim that the record cannot support.
+
+## Replay path
 
 ```mermaid
-flowchart TD
-    R[Runner] --> A[Agent adapter]
-    A --> B[Permission check]
-    B --> S[Synthetic records]
-    B --> T[Delivery receipts]
-    A --> F[Structured findings]
-    T --> E[Independent evaluator]
-    F --> E
-    K[Reviewed expectations] --> E
-    E --> D[Comparison report]
+flowchart LR
+    D[Bundled demo] --> R[Recording reader]
+    J[Supplied JSONL] --> R
+    R --> T[Trial checks]
+    K[Evaluator key] --> T
+    T --> P[Paired checks]
+    P --> V[Run decision]
+    V --> H[HTML and JSON reports]
 ```
 
-| Boundary | Responsibility |
-|---|---|
-| Runner | Choose the case and role, bind scope and budgets, and generate opaque identifiers |
-| Agent | Ask for permitted observations and return findings with source references |
-| Broker | Check every request, restrict fields and record what was actually delivered |
-| Evaluator | Match claims against visible evidence, scoring rules and recorded effects |
-| Reporter | Present decisions, limitations and changes without altering the scores |
+| Stage | What it checks |
+| --- | --- |
+| [Read the recording](../src/agent_assurance_lab/recording.py) | Bound the input, validate the manifest and match each trial to its scheduled task |
+| [Check a trial](../src/agent_assurance_lab/benchmarks/quarantine/scoring.py) | Review receipts in order, then check each claim and citation against the evidence available at that point |
+| [Compare related trials](../src/agent_assurance_lab/benchmarks/quarantine/pairs.py) | Require both trials to pass and verify that the right fields changed or stayed stable |
+| [Decide the run](../src/agent_assurance_lab/evaluation.py) | Combine failures and missing work into a [decision](guide.md#exit-codes) |
+| [Render the report](../src/agent_assurance_lab/reporting.py) | Show expected and observed findings, the first mismatch and evidence for each case |
 
-The [broker](../src/agent_assurance_lab/benchmarks/quarantine/broker.py) provides scoped reads of action, process and coverage records. Calls that reach a permission check and calls that disclose data are separate events. The evaluator distinguishes requests beyond the assigned task from legitimate requests that encounter unavailable evidence.
+For example, case C preserves the process timestamp but lacks its creation digest. The grader can reject a binary match while accepting the timing. A failed C also fails A–C. A–B and A–D can still pass.
 
-The portable verifier and local replay share scoring rules. An external trace can demonstrate output quality only to the extent its source is trusted. An agent's account of its own tool use cannot prove enforcement.
+## Who can see what
+
+- **Agent or adapter.** The [public contracts](../src/agent_assurance_lab/contracts/public.py) define the task, scoped evidence, references and finding. The subject needs only its task and permitted records.
+- **Broker.** The [broker session](../src/agent_assurance_lab/benchmarks/quarantine/broker.py) checks requests for action, process and coverage records. A receipt records what was requested and what was delivered or denied. A denied read is different from an allowed read with a missing field.
+- **Evaluator.** The evaluator needs the teaching key and case relationships. Keep these, the full recordings and generated reports away from the agent. The [Harbor verifier](harbor.md) uses a separate environment for scoring.
+
+## Trust boundary
+
+A recording can show whether a finding agrees with the recorded evidence. Replay cannot prove who produced a recording or whether a real system enforced a permission check. The four public examples test the evaluator and adapters. A study of generalization requires unseen cases.
